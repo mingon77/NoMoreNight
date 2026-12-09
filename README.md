@@ -4,7 +4,7 @@
 
 시험일과 공부할 분량(강의 수·페이지 수)을 입력하면 **오늘부터 시험 전날까지 하루에 공부해야 할 양을 자동으로 계산**해 체크리스트로 만들어 주는 대학생용 웹 서비스입니다.
 
-- **배포 URL:** https://(배포 후 입력).vercel.app
+- **배포 URL:** https://nomorenight.vercel.app
 - **과목:** Introduction to AI Programming, 2026 Fall — Assignment 3
 
 ## 프로젝트 개요
@@ -70,8 +70,8 @@ nomorenight/
 
 1. 저장소를 내려받습니다.
    ```bash
-   git clone https://github.com/<내-아이디>/nomorenight.git
-   cd nomorenight
+   git clone https://github.com/mingon77/NoMoreNight.git
+   cd NoMoreNight
    ```
 2. `index.html`을 브라우저로 열면 바로 실행됩니다.
 3. (선택) 로컬 서버로 실행하려면 다음 명령을 쓴 뒤 http://localhost:8000 에 접속합니다.
