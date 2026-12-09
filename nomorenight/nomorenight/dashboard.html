@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — NoMoreNight</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="logo" href="index.html"><span class="logo-mark">NMN</span><span class="logo-text">NoMoreNight</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="planner.html">Planner</a>
+        <a href="dashboard.html" class="active">Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page">
+    <div class="page-head">
+      <div>
+        <h1>Dashboard</h1>
+        <p class="muted">시험까지 남은 날과 공부 진행 상황을 한눈에 확인하세요.</p>
+      </div>
+    </div>
+
+    <!-- 과목이 없을 때 -->
+    <div id="emptyState" class="card empty" hidden>
+      <p class="empty-title">아직 등록된 과목이 없어요</p>
+      <p class="muted">Planner에서 첫 과목을 추가하면 여기에 진행 현황이 표시돼요.</p>
+      <a href="planner.html" class="btn btn-primary">과목 추가하러 가기</a>
+    </div>
+
+    <div id="dashContent">
+      <!-- 요약 -->
+      <div class="dash-top">
+        <div class="card gauge-card">
+          <div class="gauge">
+            <svg viewBox="0 0 140 140" aria-hidden="true">
+              <circle class="gauge-bg" cx="70" cy="70" r="58"></circle>
+              <circle id="gaugeFg" class="gauge-fg" cx="70" cy="70" r="58"></circle>
+            </svg>
+            <div class="gauge-label">
+              <strong id="gaugeText">0%</strong>
+              <span id="gaugeSub" class="muted small">전체 달성률</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="card stat">
+            <span class="muted small">등록한 과목</span>
+            <strong id="statSubjects">0개</strong>
+          </div>
+          <div class="card stat">
+            <span class="muted small">오늘 할 일 완료</span>
+            <strong id="statToday">없음</strong>
+          </div>
+          <div class="card stat stat-accent">
+            <span class="muted small">가장 가까운 시험</span>
+            <strong id="statNext">-</strong>
+            <span id="statNextSub" class="small"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 과목별 진행 -->
+      <section class="dash-section">
+        <div class="section-head">
+          <h2>과목별 진행 현황</h2>
+          <select id="sortSelect" aria-label="정렬 기준">
+            <option value="dday">D-Day 임박순</option>
+            <option value="progress">달성률 낮은순</option>
+            <option value="created">등록순</option>
+          </select>
+        </div>
+        <div class="legend small muted">
+          <span><i class="legend-dot urgent"></i>D-3 이하</span>
+          <span><i class="legend-dot soon"></i>D-7 이하</span>
+          <span><i class="legend-dot safe"></i>여유</span>
+        </div>
+        <div id="subjectCards" class="card-grid"></div>
+      </section>
+
+      <!-- 완료 과목 -->
+      <section class="dash-section">
+        <h2>완료된 과목</h2>
+        <ul id="doneList" class="card done-list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">NoMoreNight · 데이터는 이 브라우저의 localStorage에만 저장돼요.</div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
